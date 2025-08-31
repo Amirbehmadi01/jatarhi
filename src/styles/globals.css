@@ -1,0 +1,54 @@
+:root{
+  --border: #0f3a34;
+  --panel: #144C44;
+  --text: #fff;
+  --bg: #fff;
+}  
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+} 
+
+/* بک‌گراند global با repeating pattern */
+body {
+  font-family: sans-serif;
+  direction: rtl;
+
+  background-color: #fff; /* اول سفید */
+  background-image: none; /* الگو هنوز نیاد */
+
+  animation: bgTransition 3000ms ease forwards; /* کل پروسه ۴ ثانیه */
+}
+
+@keyframes bgTransition {
+  0% {
+    background-color: #fff;
+    background-image: none;
+  }
+  100% {
+    background-color: var(--bg); /* رنگ پایه */
+    background-image: url('../assets/small-logo.png'); /* لوگوی کوچک */
+    background-repeat: repeat; 
+    background-size: 60px 60px; 
+    background-position: center;
+  }
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.main-stage {
+  opacity: 0;
+  animation: fadeIn 2000ms ease forwards; /* هماهنگ با بک‌گراند */
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
